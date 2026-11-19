@@ -78,20 +78,143 @@ projects:
     studio: Nearmint Studios
     genre: Word, Trivia
     role: Systems Design, UI Design, Unity Developer
+    letter_grid: ABOUT
     note: |-
       Cozy Words is a word trivia game. Players make words from a grid of letter tiles to reveal the objective phrase. The levels cover pop culture, geography trivia and more.
-    kpis:
-      - label: CPI
-        value: "$1.00"
-      - label: D1
-        value: "32%"
-      - label: D7
-        value: "5%"
-    kpi_note: First test with HitApps (US)
-    details:
-      - "**Tile Grid System:** Players can tap anywhere on the grid to build words, which means a lot of RNG. The letter spawn rates were tuned so short words are easy to find, but the grid still offers useful letters for longer ones."
-      - "**Objective Phrase:** Every word you make reveals the matching letters in the phrase, so the words you build directly drive your progress."
-      - "**==Mystery Tile==:** A word with no letters for the phrase would be wasted. Those extra tiles now count toward unlocking a ==Mystery Tile==, which reveals a random hidden letter."
+    panels:
+      - title: Ideation
+        points:
+          - label: Problem
+            text: "We looked at other word games in the market, and they all seemed to derive from **Words of Wonder**. There was **barely anything unique** in the genre. It was all either Words of Wonder style crossword, or word search."
+            figures:
+              - name: Words of Wonder
+                image: images/references/words-of-wonders-shot.jpg
+              - name: Wordscapes
+                image: images/references/wordscapes-shot.jpg
+              - name: Zen Word
+                image: images/references/zen-word-shot.jpg
+          - label: Potential
+            text: |-
+              We did our research on the genre and saw a lot of potential in it.
+
+              - Women were already driving most of the spending, with a 2006 Telephia report putting them at **74%** of US trivia and word game revenue.
+              - The category was still growing, with Sensor Tower projecting **18-22%** revenue growth for word games in 2020.
+              - Words of Wonder alone reached **60 million installs** in 18 months.
+            links:
+              - label: Sensor Tower, 2020
+                url: https://sensortower.com/blog/mobile-word-game-category-insights
+              - label: Game Developer, 2006
+                url: https://gamedeveloper.com/game-platforms/puzzle-titles-women-drive-mobile-game-market
+          - label: Reference
+            text: |-
+              We looked at Word Lanes and Highrise Heroes as two great reference games. Highrise Heroes offered a tap-anywhere style of word making, while Word Lanes offered a cozy, zen word search vibe. We decided to mix these two together.
+            games:
+              - name: Highrise Heroes
+                store: Google Play
+                icon: images/references/highrise-heroes.png
+                url: https://play.google.com/store/apps/details?id=com.fallentreegames.google.highriseheroes&hl=en_IN
+              - name: Word Lanes
+                store: Google Play
+                icon: images/references/word-lanes.png
+                url: https://play.google.com/store/apps/details?id=com.fanatee.noodles&hl=en_IN
+      - title: Production
+        sections:
+          - title: Systems
+            groups:
+              - title: Letter Grid
+                text: "We started with a grid of letters where players can select letters and make meaningful words."
+                points:
+                  - label: Challenge
+                    text: |-
+                      With the initial prototypes, we realised that getting a balance of good letters was **not straightforward**. We often found ourselves making **shorter filler words**.
+                  - label: Solution
+                    text: |-
+                      We made an intricate system to maintain a good balance of consonants and vowels within the grid.
+
+                      - **Letter weights:** each letter in the alphabet is assigned a weight.
+                      - **Vowel ratio:** this can be configured. For a 5x5 grid, we can keep a ratio of **40% vowels** to consonants, which makes for great word possibilities.
+
+                      This was refined throughout production and after player feedback during playtests.
+                    figures:
+                      - placeholder: true
+                      - placeholder: true
+              - title: Smart Grid Toolkit
+                points:
+                  - label: Challenge
+                    text: |-
+                      Customizing these levels would be hard, since all the letters in this grid are **randomized on spawn**.
+                  - label: Solution
+                    text: |-
+                      I created a specialized tool called **Smart Grid Toolkit**, also published on the Unity Asset Store.
+
+                      - Make **modular grids** in the inspector and provide **custom letter values** in the grid.
+                      - Any grid space filled in this Grid2D is **copied to the actual grid** in game. The rest are selected randomly.
+
+                      This allowed us to balance early levels with **default words that are always present and easy to spot**, so players get a satisfying start.
+                    figures:
+                      - placeholder: true
+                    links:
+                      - label: Smart Grid Toolkit on Unity Asset Store
+                        url: https://assetstore.unity.com/packages/package/294198
+              - title: Trivia Objective
+                points:
+                  - label: Challenge
+                    text: |-
+                      Instead of just free forming words and translating them into score, we wanted to create something that aligns and appeals more to the **target female demographic**.
+                  - label: Solution
+                    text: |-
+                      After testing a lot of prototypes, we settled on trivia phrases, called **objective phrases**, as the added layer for words made in the grid.
+
+                      When the player makes a word, the letters in the word that match any letters in the phrase are **revealed in the phrase**.
+                    figures:
+                      - placeholder: true
+              - title: Mystery Tile
+                points:
+                  - label: Challenge
+                    text: |-
+                      During playtests, we saw that players often felt like the game came to a **standstill** when the words they made no longer revealed letters in the phrase.
+                  - label: Solution
+                    text: |-
+                      We designed **mystery tiles**.
+
+                      - For any word that doesn't reveal a letter in the phrase, a mystery tile is **progressively unlocked**.
+                      - Once filled, it can be used to **reveal a letter** in the phrase.
+
+                      This way, every move feels worthwhile.
+                    figures:
+                      - placeholder: true
+      - title: Post Release
+        points:
+          - label: Accolades
+            text: |-
+              Cozy Words reached **top new word game** on the Play Store on release.
+
+              It caught the attention of **HitApps**, and we tested the game with them in the US.
+            kpis:
+              - label: CPI
+                value: "$1.00"
+              - label: D1
+                value: "32%"
+              - label: D7
+                value: "5%"
+            kpi_note: First test with HitApps (US)
+          - label: Churn
+            text: |-
+              Churn was **high in the first couple of levels**. We solved this by improving the **first time user experience**.
+
+              From the data, we learned that **women made 80% of our install base**. We used that to guide our decisions:
+
+              - Changed the objective phrases in the starting levels to be less pop culture and more **general knowledge**.
+              - Removed limited moves from the first level and **increased moves** on the starting couple of levels.
+              - Rearranged **when power-ups are introduced**.
+              - Improved the **vowel ratio**, so the grid makes it easier to make words.
+
+              Together, these **reduced the churn on initial levels significantly**.
+          - label: Challenges
+            text: |-
+              We later added **challenges**, not just as extra gameplay, but as a mechanic that **drives the core gameplay**.
+
+              We designed challenges that change **how you approach making words**.
     clips:
       - src: images/cozy-words-clip.mp4
         ratio: 720/1280
@@ -101,6 +224,8 @@ projects:
       - images/cozy-words-3.png
     links:
       - label: Google Play
+        name: "Cozy Words"
+        icon: images/cozy-words-icon.png
         url: https://play.google.com/store/apps/details?id=com.NearMint.CozyWords&hl=en_IN
 
   - title: "Crash Attack!"
@@ -112,21 +237,75 @@ projects:
     role: Systems Design, UI Design, Unity Developer
     note: |-
       Crash Attack! is an arcade game where you launch balls to break blocks. Your goal is to dig all the way to the bottom. Pick upgrades along the way to do more damage and shoot more balls.
-    kpis:
-      - label: CPI
-        value: "$1.65"
-      - label: D1
-        value: "30%"
-      - label: D7
-        value: "10%"
-      - label: Playtime
-        value: "30 min"
-    kpi_note: Tested with Voodoo
     bouncing_ball: true
-    details:
-      - "**Math Gates:** After prototyping the base loop of launching balls to break blocks, we tested math gates to make levels more meaningful and push players to find better angles around the blocks. It made for ~~chaotic~~ gameplay that players loved."
-      - "**Bomb Blocks:** Breaking every block one by one felt painstaking in early tests, so we added bomb blocks that damage the blocks around them. It improved the game flow, added great juice and fueled the ~~chaos~~."
-      - "**Card Upgrades:** Beyond the meta progression, in-level upgrades intrigued us. The gameplay allowed for a lot of unique upgrades, and we added more ^^legendary^^ ones to the pool as the player progressed."
+    panels:
+      - title: Ideation
+        points:
+          - label: Reference
+            text: "We played **Holedown** and loved it. It was **juicy**, and had an **engaging core loop**."
+            games:
+              - name: Holedown
+                store: Google Play
+                icon: images/references/holedown.png
+                url: https://play.google.com/store/apps/details?id=com.grapefrukt.games.bore&hl=en_IN
+          - label: Our Take
+            text: |-
+              We started making this game under the guidance of **Voodoo**. They were looking into the **mid-core market** at the time. They had published a few games already, and they were doing great KPI wise.
+
+              We wanted to keep the **core loop of launching balls to break blocks**, but add a **roguelike layer** on top.
+      - title: Production
+        sections:
+          - title: Systems
+            groups:
+              - title: Math Gates
+                points:
+                  - label: Problem
+                    text: |-
+                      From early tests, we noticed that ball launches didn't create enough **chaos** early in the game.
+                  - label: Solution
+                    text: |-
+                      We added **math gates**. When a ball passes through a gate, it **multiplies**.
+
+                      They also acted as a **guide for launching balls**. We placed the gates where players could see **more ricochet**.
+
+                      The initial idea came from **bait mobile game ads**, which we decided to make a feature.
+              - title: Bomb Blocks
+                points:
+                  - label: Problem
+                    text: |-
+                      There were often **lingering floating blocks** left on the screen. They were hard to get, since the blocks around them were already broken.
+                  - label: Solution
+                    text: |-
+                      We added blocks that **explode when broken**. These usually have **less health** than the normal ones.
+
+                      Players started **targeting and launching** so that they played around the bomb blocks. It made our **level design** shine.
+              - title: Card Upgrades
+                points:
+                  - label: Idea
+                    text: |-
+                      Our original idea was to add a **roguelike element** to the core Holedown gameplay.
+                  - label: Implementation
+                    text: |-
+                      Apart from card upgrades like ball count, ball damage, bomb damage and bomb radius, we also added special systems.
+
+                      - **Paddle** (and its upgrades): allows extra ricochets before the balls return to the safe area.
+                      - **Legendary cards:** unlock as the player progresses through levels.
+
+                      These helped with **early engagement and playtime**.
+      - title: Post Release
+        points:
+          - label: Publisher test
+            text: |-
+              Crash Attack! was tested with **Voodoo**. After the test, it was marked as a **hot prototype** on Voodoo.
+            kpis:
+              - label: CPI
+                value: "$1.65"
+              - label: D1
+                value: "30%"
+              - label: D7
+                value: "10%"
+              - label: Playtime
+                value: "30 min"
     clips:
       - src: images/crash-attack-clip.mp4
         ratio: 720/900
@@ -136,6 +315,8 @@ projects:
       - images/crash-attack-3.png
     links:
       - label: Google Play
+        name: "Crash Attack!"
+        icon: images/crash-attack-icon.png
         url: https://play.google.com/store/apps/details?id=com.NearMintStudios.CrashAttack&hl=en_IN
 
   - title: "Ice Cream Connect!"
@@ -146,11 +327,46 @@ projects:
     genre: Puzzle
     role: Game Design, UI Design
     note: |-
-      Ice Cream Connect! is a connect-the-dots game. Connect scoops of the same colour to serve your customers, ++but be quick++, because customers have limited patience.
+      Ice Cream Connect! is a connect-the-dots game. Connect scoops of the same colour to serve your customers, but be quick, because customers have limited patience.
 
       Built during a 4-week internal game jam. Attracted Voodoo's attention on release.
-    details:
-      - "**Customer Patience:** We liked the idea of a serve-the-customers layer on top of the connect-the-dots gameplay. It made the gameplay driven, with a constantly changing objective."
+    walkers:
+      - images/customers/customer-1.png
+      - images/customers/customer-2.png
+      - images/customers/customer-3.png
+      - images/customers/customer-4.png
+    panels:
+      - title: Ideation
+        points:
+          - label: Idea
+            text: "The game started as an **internal challenge**: to work on our timelines and make a game **within a month**. It needed a **finished core loop**, **meta progression** and, most importantly, to be **juicy**."
+          - label: Reference
+            text: "**Collect Em All** stood out as a great reference, with a **clear core loop**. We immediately had a **ton of ideas** we could iterate on."
+            games:
+              - name: Collect Em All!
+                store: Google Play
+                icon: images/references/collect-em-all.png
+                url: https://play.google.com/store/apps/details?id=com.tarboosh.collectemall&hl=en_IN
+          - label: Our Take
+            text: "We decided to add a layer of **customer service** on top of the dots matching gameplay. **Customers serve as objectives**, and the constantly changing customers keep the game **dynamic**."
+      - title: Production
+        sections:
+          - title: Systems
+            groups:
+              - title: Customers
+                points:
+                  - label: Problem
+                    text: |-
+                      How do we control **difficulty** dynamically?
+                  - label: Solution
+                    text: |-
+                      We decided to go for a **heart system**: miss serving a customer and you **lose a heart**.
+
+                      We could use the **available colours in a level** along with the **total hearts** to control **level difficulty**.
+      - title: Post Release
+        points:
+          - label: Accolades
+            text: "**Voodoo** noticed the game on release. They were impressed with the level of **juice**, and wanted to **partner for future game tests**."
     clips:
       - src: images/ice-cream-connect-clip.mp4
         ratio: 288/640
@@ -161,6 +377,8 @@ projects:
       - images/ice-cream-connect-4.png
     links:
       - label: Google Play
+        name: "Ice Cream Connect!"
+        icon: images/ice-cream-connect-icon.png
         url: https://play.google.com/store/apps/details?id=com.NearMintStudios.IceCreamConnect&hl=en_IN
 
   - title: Space Merge
@@ -176,10 +394,58 @@ projects:
     stars: true
     note: |-
       Drop planets into a small gravity pocket, and two similar planets merge into a bigger one. Can you merge your way up to the sun?
-    details:
-      - "**Central Gravity:** This system took the most tuning in the game, and it's what makes it stand out from the usual Suika-likes. We tuned the gravity falloff through the field radius, and added a @@spring force@@ at the center so planets settle instead of swinging back and forth through it. The %%wavy%% feel of the gravity field was also fun to get right, and it gives great feedback to player actions."
-      - "**Planet Feel:** The planets had to feel light, but heavy enough that small ones wedge into small gaps and merge easily, which keeps the gameplay flowing."
-      - "**Little Character Dude:** Canonically named.... $$Mike$$... yeah I dunno... He's a dynamic element on the screen that constantly reacts to the player, with random dialogue for moments like discovering a new planet, beating your high score, unlocking the sun or failing."
+    panels:
+      - title: Ideation
+        points:
+          - label: Idea
+            text: "The client initially wanted a **Suika-like merge game** for their game platform. But soon they decided to **pivot to a more unique take** on the core loop."
+          - label: Our Take
+            text: |-
+              The first thing we wanted to take into account was the **variation in gravity**. We could have just reskinned the game, but that's not unique.
+
+              We soon landed on a **gravity zone** idea. Planets are launched to the center of this field, and all planets are contained within it.
+
+              The client found this a **fun take on the genre** and approved it.
+      - title: Production
+        sections:
+          - title: Systems
+            groups:
+              - title: Central Gravity
+                points:
+                  - label: Problem
+                    text: |-
+                      How do we make the gravity field feel **strong**, but have the planets **settle down**?
+                  - label: Solution
+                    text: |-
+                      This system took the **most tuning** in the game, and it's what makes it stand out from the usual Suika-likes.
+
+                      - **Gravity falloff:** tuned through the field radius.
+                      - **Spring force:** added at the center, so planets settle instead of swinging back and forth through it.
+                      - **Wavy feel:** each time a planet is thrown into the field, there's visual feedback with the field **waving**, giving it a watery feel. The client really liked this visual, as it gave great feedback to the player's actions.
+              - title: Planet Feel
+                points:
+                  - label: Problem
+                    text: |-
+                      Smaller planets were **harder to wedge into small spaces**, which would **waste space** and feel **unsatisfying**.
+                  - label: Solution
+                    text: |-
+                      We tweaked the **planet rigidbodies** to keep them feeling **light**, but let smaller planets **wedge between spaces** and reach **stray leftover planets** around the center of the field.
+              - title: Little Character Dude
+                points:
+                  - label: Problem
+                    text: |-
+                      Here's the biggest problem... most merge games have **no little dude** that stays on the screen, making the game feel **dynamic** and passing his judgement on you... or cheering you on when you do great.
+                  - label: Solution
+                    text: |-
+                      Mike... I think... I don't know, he's very secretive...
+
+                      Mike acts as a **dynamic element** that reacts to player actions with **random dialogue**. All of these moments feature feedback from Mike:
+
+                      - Discovering a new planet
+                      - Beating your high score
+                      - Unlocking the sun
+                      - Returning to the game
+                      - Failing
     clips:
       - src: images/space-merge-clip.mp4
         ratio: 720/900
@@ -201,10 +467,40 @@ projects:
     ripple: "#bafd4d"
     note: |-
       Shoot balls onto pegs to bounce around and destroy them. Hit as many pegs as you can to build a crazy score multiplier, and touch special pegs to activate powerups!
-    details:
-      - "**Ball Physics:** Balancing the ball physics to get as many peg hits as possible took a lot of fine tuning."
-      - "**Special Powerups:** Blue pegs activate ##powerups##, giving the player 2 options to choose from. Each layout features around 4-5 blue pegs, which keeps the level flowing and lets players make good use of their limited balls."
-      - "**Extra Ball:** Hitting enough pegs rewards an extra ball, which rewards smart play. This works great for the platform, since it was all about rewarding skill."
+    panels:
+      - title: Ideation
+        points:
+          - label: Idea
+            text: |-
+              The client wanted a **Peggle-like arcade game** that matched their game's theme.
+
+              At this point we had already worked on about **10+ games for the client**, so they trusted us with the **entire production phase**, from ideation, to development, to UI.
+          - label: Our Take
+            text: "We referenced **Peggle-like games from other game platforms** similar to the client's, to see how they keep their users engaged. We implemented some of those ideas in Peg Drop, so we could make the **best possible product** for the client."
+      - title: Production
+        sections:
+          - title: Systems
+            groups:
+              - title: Powerups
+                points:
+                  - label: Problem
+                    text: |-
+                      The client platform was one where users have **short sessions** across games, and players could **challenge their friends** with their scores. So creating a game that **challenges skill** was key.
+                  - label: Solution
+                    text: |-
+                      We added **powerups**. Hitting a blue peg activates a **choice between 2 powerups** for the player to pick from.
+
+                      Choosing the right powerup for the situation is key. You can increase the mult zone values, but if there are barely any pegs left, it's a **waste**.
+              - title: Extra Ball
+                points:
+                  - label: Problem
+                    text: |-
+                      We wanted a way to **reward good plays**.
+                  - label: Solution
+                    text: |-
+                      To reward good launches and more ricochets, we added an **extra ball** mechanic. Hitting **15 pegs** rewards an extra ball, keeping the game in motion.
+
+                      This helped create a **large range in high scores**, perfect for a challenge-type platform.
     clips:
       - src: images/web/peg-drop-clip.mp4
         ratio: 9/16
@@ -318,15 +614,82 @@ projects:
     star: true
     studio: Game Jams
     genre: Tower Defence
-    spin_word: yo-yo
     toy_button: "CLICK ME"
-    role: Game Designer, Systems Designer, Economy Balance, Everything... basically
+    role: Systems Designer, Economy Balance, Unity Developer, Game Art, UI Design
     experience_role: Game Designer, Systems Designer, Economy Balance
     note: |-
-      I Ended A 100-Year War By Spinning A Yo-Yo!, or !!IEA100YWBSAY!! for short ::(which isn't really short, is it?)::, is a tower defence roguelite. Defend the kingdom by spinning your trusty yo-yo, and get upgrades as you beat waves of enemies to power it up.
-    details:
-      - "**Systems Design:** A tower defence roguelite, made as a great test of my skills in economy balance and systems design. I came up with the yo-yo types, unique upgrades for the yo-yos and enemy behaviour in a short span of time."
-      - "**Economy Balance:** Balancing the economy was the main challenge. I targeted around 15-20 minutes of playtime to finish the game, but there wasn't enough time to test it in the 4 days of development. It turned out great, mostly from my hunch, and players were happy with the game flow."
+      I Ended A 100-Year War By Spinning A Yo-Yo!, or IEA100YWBSAY for short (which isn't really short, is it?), is a tower defence roguelite. Defend the kingdom by spinning your trusty yo-yo, and get upgrades as you beat waves of enemies to power it up.
+    panels:
+      - title: Ideation
+        points:
+          - label: Theme
+            text: "The theme for the game jam was revealed to be **\"Spin To Win\"**."
+          - label: Ideas
+            text: |-
+              I came up with a bunch of ideas around that theme. But with game jams, it's really important to **prioritize** and look past how fun an idea sounds. Here are some of the ideas I thought of:
+
+              - **Layered maze:** a maze with spinning components, where certain player actions affect when a section of the maze rotates. **Problem:** it would take a lot of time in level design, playtesting and making an actual meaningful puzzle. It would end up feeling like a gimmick if not done properly.
+              - **Break 'em all platformer:** a silly game where you play as a hamster in a ball. The goal is to cause chaos and complete items on a checklist along the way, with Untitled Goose Game as a reference. **Problem:** it would mostly be an asset dump. I don't enjoy creating games without a strong core loop, and I knew I would drop it if I started working on it.
+              - **Pocketwatch platformer:** a 2D platformer where you affect an item's time and place using your pocketwatch, by spinning the needles forward or backwards. **Problem:** game jams are often riddled with 2D platformers, so it would be very hard to stand out.
+          - label: Final Idea
+            text: "A game where you **spin a yo-yo to damage your enemies**."
+          - label: Evolution
+            text: |-
+              I started with **Pokémon Ranger** as a reference. There, you draw a circle repeatedly around a Pokémon to capture it. I wanted something similar: spin the yo-yo around the enemy, and for each closed loop, you do damage. **Problem:** it would be hard to explain, and not clear as soon as you take a look.
+
+              Later I moved to an approach where the **yo-yo touches an enemy and damages it**. But I decided to try a prototype where you **physically move your mouse in a circular motion** to build spinning momentum on the yo-yo. With some playtesting, I soon found it tedious. It could also be misused if the player shifts the mouse around violently.
+
+              Lastly, I tried a simple prototype where the **yo-yo spins automatically**, with a little **cooldown between each loop**. This immediately felt like the best approach for the jam. It also allowed for a lot of **upgrade potential**.
+      - title: Production
+        sections:
+          - title: Systems
+            groups:
+              - title: Card Upgrades
+                text: "The core concept was already a great foundation for **roguelike card upgrades**. I wanted to add **in-level progression** that felt satisfying and kept you coming back to **make a better build**, even after you lost. Here's what I came up with:"
+                points:
+                  - label: Yo-Yo
+                    text: |-
+                      - **Yo-yo count:** increases the number of yo-yos. This is the most powerful upgrade, essentially doubling your DPS per loop.
+                      - **Yo-yo loops:** the number of times the yo-yo spins each cycle. The more it spins, the more damage you do per cycle without cooldowns.
+                      - **Cooldown:** reduces the cooldown between each spin cycle. This can ultimately be reduced to 0, making the yo-yo spin endlessly.
+                  - label: Shockwave
+                    text: |-
+                      Once unlocked, each spin has a small chance to unleash a **shockwave** that damages any enemies inside it.
+
+                      - **Shockwave damage:** the amount of damage done to each enemy.
+                      - **Shockwave chance:** the chance to unleash a shockwave.
+                  - label: Shuriken
+                    text: |-
+                      The **shuriken yo-yo** has a small chance to unleash a shuriken with each yo-yo spin cycle.
+
+                      - **Shuriken damage:** damage done by a thrown shuriken.
+                      - **Shuriken piercing:** unlocks piercing for shurikens.
+                      - **Shuriken chance:** improves the chance to release a shuriken.
+              - title: Meta Upgrades
+                points:
+                  - label: Idea
+                    text: |-
+                      I was referencing **incremental games**, and wanted to merge that with the **tower defence roguelite** gameplay I already had. This would help the user feel they are **constantly making progress**, without feeling like they need to completely restart after losing a run.
+                  - label: Implementation
+                    text: |-
+                      After designing the core system, I had an idea of which systems would have the most effect on **power scaling**. Upgrades like **Yo-yo count** were my go-to from the get go.
+
+                      Later I decided to add **unlocking the shockwave and shuriken mechanics** from here. I also added upgrades for **additional wall health** to the pool.
+
+                      Users earn **gems** by defeating each wave, which they can then use to unlock upgrades in the meta after a run. This helped them feel like they could get back to their previous progress **without additional grind**.
+      - title: Post Release
+        points:
+          - label: Results
+            text: "The game ranked **52** among **3500 games** submitted for the jam, with a **4.3/5 enjoyment score**."
+            kpis:
+              - label: Rank
+                value: "52 / 3500"
+              - label: Enjoyment
+                value: "4.3 / 5"
+          - label: Balance
+            text: "The game started as a test for me to improve my **economy balance** skills. I targeted **15-20 minutes** of playtime for the jam, and hit it pretty well."
+          - label: Reception
+            text: "The game received great reception on the **core mechanics** and **game juice**."
     clips:
       - src: images/web/yoyo-war-clip-1.mp4
         ratio: 640/360
@@ -334,7 +697,9 @@ projects:
         ratio: 720/406
     fit: true
     links:
-      - label: Play on itch.io
+      - label: itch.io
+        name: "I Ended A 100-Year War By Spinning A Yo-Yo!"
+        icon: images/yoyo-war-icon.png
         url: https://rishabhg099.itch.io/i-ended-a-100-year-war-by-spinning-a-yoyo
   - title: Parasocial
     studio: Game Jams
