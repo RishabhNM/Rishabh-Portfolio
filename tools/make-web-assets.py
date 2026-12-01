@@ -4,7 +4,7 @@ Run from the project folder after adding or replacing images or clips:
 
     python tools/make-web-assets.py
 
-- Screenshots in site.yaml get a small preview in images/thumbs/ (the full image is still used when you enlarge it).
+- Screenshots in site.yaml get a small preview in images/thumbs/ (same sub-folder as the original) (the full image is still used when you enlarge it).
 - Page backgrounds (images/backgrounds/) get a greyscale 1920px copy and a blurred copy in images/web/ (point `page_background:` and `page_background_blur:` at them).
 - Clips that are bigger than 1280px or run above 30 fps get a lighter copy in images/web/ (originals are never touched).
   Point `src:` in site.yaml at the images/web/ copy for those clips.
@@ -42,7 +42,8 @@ for f in files:
         print("blurred copy   ", blur_out, os.path.getsize(blur_out) // 1024, "KB")
         continue
     if ext.lower() in (".png", ".jpg", ".jpeg"):
-        out = f"images/thumbs/{name}.webp"
+        out = "images/thumbs/" + os.path.splitext(f[len("images/"):])[0] + ".webp"   # mirrors the folder (images/<game>/x.png -> images/thumbs/<game>/x.webp)
+        os.makedirs(os.path.dirname(out), exist_ok=True)
         if os.path.exists(out) and os.path.getmtime(out) >= os.path.getmtime(f):
             continue
         im = Image.open(f).convert("RGBA" if ext.lower() == ".png" else "RGB")

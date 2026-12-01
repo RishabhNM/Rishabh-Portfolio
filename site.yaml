@@ -73,7 +73,7 @@ experience_blurb: "Check out my entire work history along with each game I'm cre
 projects:
   - title: "Cozy Words: Word Trivia"
     summary: "A word trivia game. Make words from a grid of letter tiles to reveal the objective phrase."
-    card_image: images/cards/cozy-words.png
+    card_image: images/cozy-words/card.png
     star: true
     studio: Nearmint Studios
     genre: Word, Trivia
@@ -136,8 +136,10 @@ projects:
 
                       This was refined throughout production and after player feedback during playtests.
                     figures:
-                      - placeholder: true
-                      - placeholder: true
+                      - image: images/cozy-words/cozy_words_LetterWeights.png
+                        name: Letter Weights
+                      - image: images/cozy-words/cozy_words_VowelRatio.png
+                        name: Vowel Ratio
               - title: Smart Grid Toolkit
                 points:
                   - label: Challenge
@@ -152,7 +154,10 @@ projects:
 
                       This allowed us to balance early levels with **default words that are always present and easy to spot**, so players get a satisfying start.
                     figures:
-                      - placeholder: true
+                      - image: images/cozy-words/cozy_words_sgt.png
+                        name: Smart Grid Toolkit
+                      - image: images/cozy-words/cozy_words_sgt_setup.png
+                        name: Toolkit Setup
                     links:
                       - label: Smart Grid Toolkit on Unity Asset Store
                         url: https://assetstore.unity.com/packages/package/294198
@@ -167,7 +172,9 @@ projects:
 
                       When the player makes a word, the letters in the word that match any letters in the phrase are **revealed in the phrase**.
                     figures:
-                      - placeholder: true
+                      - video: images/web/cozy_words_objective_phrase.mp4
+                        image: images/cozy-words/cozy_words_objective_phrase.png
+                        name: Objective Phrase
               - title: Mystery Tile
                 points:
                   - label: Challenge
@@ -182,7 +189,8 @@ projects:
 
                       This way, every move feels worthwhile.
                     figures:
-                      - placeholder: true
+                      - video: images/web/cozy_words_mystery_tile.mp4
+                        name: Mystery Tile
       - title: Post Release
         points:
           - label: Accolades
@@ -216,21 +224,21 @@ projects:
 
               We designed challenges that change **how you approach making words**.
     clips:
-      - src: images/cozy-words-clip.mp4
+      - src: images/cozy-words/cozy-words-clip.mp4
         ratio: 720/1280
     images:
-      - images/cozy-words-1.png
-      - images/cozy-words-2.png
-      - images/cozy-words-3.png
+      - images/cozy-words/cozy-words-1.png
+      - images/cozy-words/cozy-words-2.png
+      - images/cozy-words/cozy-words-3.png
     links:
       - label: Google Play
         name: "Cozy Words"
-        icon: images/cozy-words-icon.png
+        icon: images/cozy-words/cozy-words-icon.png
         url: https://play.google.com/store/apps/details?id=com.NearMint.CozyWords&hl=en_IN
 
   - title: "Crash Attack!"
     summary: "An arcade game where you launch balls to break blocks and dig all the way to the bottom."
-    card_image: images/cards/crash-attack.png
+    card_image: images/crash-attack/card.png
     star: true
     studio: Nearmint Studios
     genre: Arcade
@@ -269,6 +277,13 @@ projects:
                       They also acted as a **guide for launching balls**. We placed the gates where players could see **more ricochet**.
 
                       The initial idea came from **bait mobile game ads**, which we decided to make a feature.
+                    figures:
+                      - video: images/web/crash-attack-prototype-mathgate.mp4
+                        ratio: "9:20"
+                        name: Early Prototype
+                      - video: images/web/crash-attack-mathgates.mp4
+                        ratio: "9:20"
+                        name: Final Version
               - title: Bomb Blocks
                 points:
                   - label: Problem
@@ -279,6 +294,13 @@ projects:
                       We added blocks that **explode when broken**. These usually have **less health** than the normal ones.
 
                       Players started **targeting and launching** so that they played around the bomb blocks. It made our **level design** shine.
+                    figures:
+                      - video: images/web/crashattack-nobomb.mp4
+                        ratio: "9:20"
+                        name: Without Bomb Blocks (sluggish, stray blocks)
+                      - video: images/web/crashattack-withbomb.mp4
+                        ratio: "9:20"
+                        name: With Bomb Blocks (fast & juicy)
               - title: Card Upgrades
                 points:
                   - label: Idea
@@ -292,6 +314,9 @@ projects:
                       - **Legendary cards:** unlock as the player progresses through levels.
 
                       These helped with **early engagement and playtime**.
+                    figures:
+                      - video: images/web/crashattack-upgrades.mp4
+                        name: Card Upgrades
       - title: Post Release
         points:
           - label: Publisher test
@@ -307,21 +332,21 @@ projects:
               - label: Playtime
                 value: "30 min"
     clips:
-      - src: images/crash-attack-clip.mp4
+      - src: images/crash-attack/crash-attack-clip.mp4
         ratio: 720/900
     images:
-      - images/crash-attack-1.png
-      - images/crash-attack-2.png
-      - images/crash-attack-3.png
+      - images/crash-attack/crash-attack-1.png
+      - images/crash-attack/crash-attack-2.png
+      - images/crash-attack/crash-attack-3.png
     links:
       - label: Google Play
         name: "Crash Attack!"
-        icon: images/crash-attack-icon.png
+        icon: images/crash-attack/crash-attack-icon.png
         url: https://play.google.com/store/apps/details?id=com.NearMintStudios.CrashAttack&hl=en_IN
 
   - title: "Ice Cream Connect!"
     summary: "A connect-the-dots game. Connect same-colour scoops to serve your customers before they run out of patience."
-    card_image: images/cards/ice-cream-connect.png
+    card_image: images/ice-cream-connect/card.png
     star: true
     studio: Nearmint Studios
     genre: Puzzle
@@ -331,10 +356,10 @@ projects:
 
       Built during a 4-week internal game jam. Attracted Voodoo's attention on release.
     walkers:
-      - images/customers/customer-1.png
-      - images/customers/customer-2.png
-      - images/customers/customer-3.png
-      - images/customers/customer-4.png
+      - images/ice-cream-connect/customer-1.png
+      - images/ice-cream-connect/customer-2.png
+      - images/ice-cream-connect/customer-3.png
+      - images/ice-cream-connect/customer-4.png
     panels:
       - title: Ideation
         points:
@@ -368,22 +393,22 @@ projects:
           - label: Accolades
             text: "**Voodoo** noticed the game on release. They were impressed with the level of **juice**, and wanted to **partner for future game tests**."
     clips:
-      - src: images/ice-cream-connect-clip.mp4
+      - src: images/ice-cream-connect/ice-cream-connect-clip.mp4
         ratio: 288/640
     images:
-      - images/ice-cream-connect-1.png
-      - images/ice-cream-connect-2.png
-      - images/ice-cream-connect-3.png
-      - images/ice-cream-connect-4.png
+      - images/ice-cream-connect/ice-cream-connect-1.png
+      - images/ice-cream-connect/ice-cream-connect-2.png
+      - images/ice-cream-connect/ice-cream-connect-3.png
+      - images/ice-cream-connect/ice-cream-connect-4.png
     links:
       - label: Google Play
         name: "Ice Cream Connect!"
-        icon: images/ice-cream-connect-icon.png
+        icon: images/ice-cream-connect/ice-cream-connect-icon.png
         url: https://play.google.com/store/apps/details?id=com.NearMintStudios.IceCreamConnect&hl=en_IN
 
   - title: Space Merge
     summary: "Drop planets into a gravity pocket and merge matching ones into bigger planets. Can you reach the sun?"
-    card_image: images/cards/space-merge.png
+    card_image: images/space-merge/card.png
     star: true
     in_experience: false
     studio: Nearmint Studios
@@ -447,17 +472,17 @@ projects:
                       - Returning to the game
                       - Failing
     clips:
-      - src: images/space-merge-clip.mp4
+      - src: images/space-merge/space-merge-clip.mp4
         ratio: 720/900
     images:
-      - images/space-merge-1.png
-      - images/space-merge-2.png
-      - images/space-merge-3.png
+      - images/space-merge/space-merge-1.png
+      - images/space-merge/space-merge-2.png
+      - images/space-merge/space-merge-3.png
     links: []
 
   - title: Peg Drop
     summary: "Shoot balls onto pegs, build a crazy score multiplier and trigger powerups."
-    card_image: images/cards/peg-drop.png
+    card_image: images/peg-drop/card.png
     star: true
     in_experience: false
     studio: Nearmint Studios
@@ -505,9 +530,9 @@ projects:
       - src: images/web/peg-drop-clip.mp4
         ratio: 9/16
     images:
-      - images/peg-drop-1.png
-      - images/peg-drop-2.png
-      - images/peg-drop-3.png
+      - images/peg-drop/peg-drop-1.png
+      - images/peg-drop/peg-drop-2.png
+      - images/peg-drop/peg-drop-3.png
     links: []
 
   - title: Client Projects (15+ games)
@@ -610,7 +635,7 @@ projects:
 
   - title: "I Ended A 100-Year War By Spinning A Yo-Yo!"
     summary: "A tower defence roguelite. Spin your trusty yo-yo to defend the kingdom and power it up."
-    card_image: images/cards/yo-yo.png
+    card_image: images/yo-yo/card.png
     star: true
     studio: Game Jams
     genre: Tower Defence
@@ -699,17 +724,17 @@ projects:
     links:
       - label: itch.io
         name: "I Ended A 100-Year War By Spinning A Yo-Yo!"
-        icon: images/yoyo-war-icon.png
+        icon: images/yo-yo/yoyo-war-icon.png
         url: https://rishabhg099.itch.io/i-ended-a-100-year-war-by-spinning-a-yoyo
   - title: Parasocial
     studio: Game Jams
     genre: Puzzle, Sokoban
     role: Systems Designer
     clips:
-      - src: images/parasocial-clip.mp4
+      - src: images/parasocial/parasocial-clip.mp4
         ratio: 640/356
     images:
-      - images/parasocial-1.jpg
+      - images/parasocial/parasocial-1.jpg
     fit: true
     links:
       - label: Play on itch.io
