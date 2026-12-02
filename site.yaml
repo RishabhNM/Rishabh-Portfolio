@@ -122,45 +122,22 @@ projects:
           - title: Systems
             groups:
               - title: Letter Grid
-                text: "We started with a grid of letters where players can select letters and make meaningful words."
+                text: "The core idea was to create a grid of tiles where the player could make words using letters anywhere in the grid."
                 points:
                   - label: Challenge
                     text: |-
                       With the initial prototypes, we realised that getting a balance of good letters was **not straightforward**. We often found ourselves making **shorter filler words**.
                   - label: Solution
                     text: |-
-                      We made an intricate system to maintain a good balance of consonants and vowels within the grid.
+                      We designed a system to maintain a good balance of consonants and vowels within the grid.
 
-                      - **Letter weights:** each letter in the alphabet is assigned a weight.
-                      - **Vowel ratio:** this can be configured. For a 5x5 grid, we can keep a ratio of **40% vowels** to consonants, which makes for great word possibilities.
-
-                      This was refined throughout production and after player feedback during playtests.
+                      - **Letter weights:** each letter in the alphabet is assigned a weight. The higher its weight, the more frequently it appears on the grid. Consonants like D, H, L & S were given a higher weight based on their frequency in the dictionary.
+                      - **Vowel ratio:** a configurable value that decides how much of the grid will consist of vowels. For a 5x5 grid, we keep a ratio of **40% vowels** to consonants.
                     figures:
                       - image: images/cozy-words/cozy_words_LetterWeights.png
                         name: Letter Weights
                       - image: images/cozy-words/cozy_words_VowelRatio.png
                         name: Vowel Ratio
-              - title: Smart Grid Toolkit
-                points:
-                  - label: Challenge
-                    text: |-
-                      Customizing these levels would be hard, since all the letters in this grid are **randomized on spawn**.
-                  - label: Solution
-                    text: |-
-                      I created a specialized tool called **Smart Grid Toolkit**, also published on the Unity Asset Store.
-
-                      - Make **modular grids** in the inspector and provide **custom letter values** in the grid.
-                      - Any grid space filled in this Grid2D is **copied to the actual grid** in game. The rest are selected randomly.
-
-                      This allowed us to balance early levels with **default words that are always present and easy to spot**, so players get a satisfying start.
-                    figures:
-                      - image: images/cozy-words/cozy_words_sgt.png
-                        name: Smart Grid Toolkit
-                      - image: images/cozy-words/cozy_words_sgt_setup.png
-                        name: Toolkit Setup
-                    links:
-                      - label: Smart Grid Toolkit on Unity Asset Store
-                        url: https://assetstore.unity.com/packages/package/294198
               - title: Trivia Objective
                 points:
                   - label: Challenge
@@ -191,6 +168,27 @@ projects:
                     figures:
                       - video: images/web/cozy_words_mystery_tile.mp4
                         name: Mystery Tile
+              - title: Level Design
+                points:
+                  - label: Challenge
+                    text: |-
+                      We wanted a way to customize initial grid layouts for levels. It would help us give the player a head start for levels we believe might see churn.
+                  - label: Solution
+                    text: |-
+                      I created a specialized tool called **Smart Grid Toolkit**, also published on the Unity Asset Store.
+
+                      - The tool adds an **editable grid** in the Unity inspector. For Cozy Words we wanted a grid with cells of type 'char'. But, I expanded it to **string, int, float and enum** later.
+                      - For Cozy Words, any grid spaces filled with a letter will **show up as is** in the game. All the empty spaces are **randomized** based on the vowel ratio and letter weights.
+
+                      This allowed us to balance early levels with **default words that are always present and easy to spot**, so players get a satisfying start.
+                    figures:
+                      - image: images/cozy-words/cozy_words_sgt.png
+                        name: Smart Grid Toolkit
+                      - image: images/cozy-words/cozy_words_sgt_setup.png
+                        name: Toolkit Setup
+                    links:
+                      - label: Smart Grid Toolkit on Unity Asset Store
+                        url: https://assetstore.unity.com/packages/package/294198
       - title: Post Release
         points:
           - label: Accolades
